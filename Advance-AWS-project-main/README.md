@@ -232,7 +232,7 @@ You'll be taken to a page where you can click launch instance, and you'll see th
    ping 8.8.8.8
    ```
 
-   You should see a transmission of packets. Stop it by pressing Cntrl+C
+   You should see a transmission of packets. Stop it by pressing Ctrl+C
 
    **NOTE:** *If you can’t reach the internet then you need to double check your route tables and subnet associations to verify if traffic is being routed to your NAT gateway!* 
 
@@ -309,7 +309,7 @@ You'll be taken to a page where you can click launch instance, and you'll see th
 
 ```
    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
-   source \~/.bashrc
+   source ~/.bashrc
    ```
 
 4. Next, install a compatible version of Node.js and make sure it's being used
@@ -328,19 +328,18 @@ You'll be taken to a page where you can click launch instance, and you'll see th
 6. Now we need to download our code from our s3 buckets onto our instance. In the command below, replace BUCKET\_NAME with the name of the bucket you uploaded the app-tier folder to:
 
 ```
-   cd \~/
-   aws s3 cp s3://BUCKET\_NAME/app-tier/ app-tier --recursive
+   cd ~/
+   aws s3 cp s3://BUCKET_NAME/app-tier/ app-tier --recursive
    ```
 
 7. Navigate to the app directory, install dependencies, and start the app with pm2.
 
 ```
 
-&#x20;  sudo dnf install -y libatomic
-   cd \~/app-tier
+   sudo dnf install -y libatomic
+   cd ~/app-tier
    npm install
-
-&#x20;  pm2 start index.js
+   pm2 start index.js
    ```
 
    To make sure the app is running correctly run the following:
@@ -366,7 +365,7 @@ You'll be taken to a page where you can click launch instance, and you'll see th
    After running this you will see a message similar to this.
 
 ```
-   \[PM2] To setup the Startup Script, copy/paste the following command: sudo env PATH=$PATH:/home/ec2-user/.nvm/versions/node/v16.0.0/bin /home/ec2-user/.nvm/versions/node/v16.0.0/lib/node\_modules/pm2/bin/pm2 startup systemd -u ec2-user —hp /home/ec2-user
+   [PM2] To setup the Startup Script, copy/paste the following command: sudo env PATH=$PATH:/home/ec2-user/.nvm/versions/node/v16.0.0/bin /home/ec2-user/.nvm/versions/node/v16.0.0/lib/node_modules/pm2/bin/pm2 startup systemd -u ec2-user —hp /home/ec2-user
    ```
 
    **DO NOT run the above command,** rather you should copy and past the command in the output you see in your own terminal. After you run it, save the current list of node processes with the following command:
@@ -508,7 +507,7 @@ In this section we will deploy an EC2 instance for the web tier and make all nec
 
 ### Update Config File
 
-Before we create and configure the web instances, open up the **application-code/nginx.conf** file from the repo we downloaded. Scroll down to **line 58** and replace `\[INTERNAL-LOADBALANCER-DNS]` with your internal load balancer’s DNS entry. You can find this by navigating to your internal load balancer's details page.
+Before we create and configure the web instances, open up the **application-code/nginx.conf** file from the repo we downloaded. Scroll down to **line 58** and replace `[INTERNAL-LOADBALANCER-DNS]` with your internal load balancer’s DNS entry. You can find this by navigating to your internal load balancer's details page.
 
 ![](./demos/ReplaceCode.png)
 
@@ -539,7 +538,7 @@ Then, upload this file and the **application-code/web-tier** folder to the s3 bu
 
 ```bash
    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
-   source \~/.bashrc
+   source ~/.bashrc
    nvm install --lts
    nvm use --lts
    ```
@@ -547,16 +546,16 @@ Then, upload this file and the **application-code/web-tier** folder to the s3 bu
 2. Now we need to download our web tier code from our s3 bucket:
 
 ```bash
-   cd \~/
-   aws s3 cp s3://BUCKET\_NAME/web-tier/ web-tier --recursive
+   cd ~/
+   aws s3 cp s3://BUCKET_NAME/web-tier/ web-tier --recursive
    ```
 
    Navigate to the web-layer folder and create the build folder for the react app so we can serve our code:
 
 ```bash
 
-&#x20;  sudo dnf install -y libatomic
-   cd \~/web-tier
+   sudo dnf install -y libatomic
+   cd ~/web-tier
    npm install
    npm run build
    ```
@@ -578,15 +577,13 @@ Then, upload this file and the **application-code/web-tier** folder to the s3 bu
 
 ```bash
    sudo rm nginx.conf
-   sudo aws s3 cp s3://BUCKET\_NAME/nginx.conf .
+   sudo aws s3 cp s3://BUCKET_NAME/nginx.conf .
    ```
 
    Then, restart Nginx with the following command:
 
 ```bash
    sudo systemctl restart nginx
-
-&#x20;  sudo systemctl enable nginx
    ```
 
    To make sure Nginx has permission to access our files execute this command:
@@ -598,7 +595,7 @@ Then, upload this file and the **application-code/web-tier** folder to the s3 bu
    And then to make sure the service starts on boot, run this command:
 
 ```bash
-   sudo chkconfig nginx on
+   sudo systemctl enable nginx
    ```
 
 5. Now when you plug in the public IP of your web tier instance, you should see your website, which you can find on the Instance details page on the EC2 dashboard. If you have the database connected and working correctly, then you will also see the database working. You’ll be able to add data. Careful with the delete button, that will clear all the entries in your database.
