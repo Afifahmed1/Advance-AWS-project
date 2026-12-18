@@ -400,7 +400,7 @@ You should see a response containing the test data we added earlier:
 
 ```json
 {
-  "result": \[
+  "result": [
     { "id": 1, "amount": 400, "description": "groceries" },
     { "id": 2, "amount": 100, "description": "class" },
     { "id": 3, "amount": 200, "description": "other groceries" },
